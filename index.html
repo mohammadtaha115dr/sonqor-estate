@@ -1,81 +1,35 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#11110f">
-  <meta name="description" content="سامانه معرفی و جست‌وجوی املاک در سنقر؛ خرید، فروش و اجاره ملک.">
-  <title>املاک | مشاور املاک سنقر</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11110f">
+<meta name="description" content="جست‌وجوی خرید، فروش و اجاره املاک در سنقر">
+<title>نام بنگاه | مشاور املاک سنقر</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script defer src="app.js"></script>
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="#" aria-label="صفحه اصلی">
-      <span class="brand-mark">خ</span>
-      <span><b>نام بنگاه</b><small>مشاور املاک سنقر</small></span>
-    </a>
-    <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو">☰</button>
-    <nav id="mainNav">
-      <a href="#home">خانه</a><a href="#listings">فایل‌های ملک</a><a href="#about">درباره ما</a><a href="#contact">تماس با ما</a>
-      <button class="nav-admin" id="openAdmin">ورود مدیریت</button>
-    </nav>
-  </header>
-
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-shade"></div>
-      <div class="hero-content">
-        <span class="eyebrow">انتخابی مطمئن در شهر سنقر</span>
-        <h1>خانه‌ای برای<br><em>فصل تازه زندگی</em></h1>
-        <p>برای خرید، فروش یا اجاره ملک در سنقر، جست‌وجو را از اینجا شروع کنید.</p>
-        <a class="gold-button" href="#listings">مشاهده فایل‌های ملک <span>←</span></a>
-      </div>
-      <div class="hero-note"><span></span> همراه شما از انتخاب تا معامله</div>
-    </section>
-
-    <section class="search-panel" aria-label="جست‌وجوی ملک">
-      <div class="search-heading"><span class="eyebrow">جست‌وجوی هوشمند</span><h2>ملک موردنظرتان را پیدا کنید</h2></div>
-      <div class="filters">
-        <label>نوع معامله<select id="typeFilter"><option value="all">همه موارد</option><option value="خرید">خرید</option><option value="اجاره">اجاره</option></select></label>
-        <label>نوع ملک<select id="kindFilter"><option value="all">همه املاک</option><option value="آپارتمان">آپارتمان</option><option value="خانه">خانه</option><option value="زمین">زمین</option><option value="مغازه">مغازه</option></select></label>
-        <label>حداکثر قیمت (تومان)<input id="priceFilter" type="number" min="0" placeholder="مثلاً ۳٬۰۰۰٬۰۰۰٬۰۰۰"></label>
-        <button class="gold-button search-button" id="searchButton">جست‌وجو</button>
-      </div>
-    </section>
-
-    <section class="listings section-wrap" id="listings">
-      <div class="section-top"><div><span class="eyebrow">فرصت‌های منتخب</span><h2>فایل‌های موجود</h2></div><span class="results-count" id="resultsCount"></span></div>
-      <div class="property-grid" id="propertyGrid"></div>
-      <p class="empty-state" id="emptyState" hidden>ملکی با این مشخصات پیدا نشد. فیلترها را تغییر دهید.</p>
-    </section>
-
-    <section class="about" id="about">
-      <div class="about-symbol">خ</div>
-      <div><span class="eyebrow">اعتماد، شفافیت، همراهی</span><h2>انتخاب ملک، با آگاهی بیشتر</h2><p>هدف ما فراهم‌کردن اطلاعات روشن و ارتباط آسان میان خریداران، فروشندگان و متقاضیان اجاره در سنقر است. برای دریافت جزئیات هر فایل، با مشاور تماس بگیرید.</p></div>
-    </section>
-
-    <section class="contact section-wrap" id="contact">
-      <span class="eyebrow">در کنار شما هستیم</span><h2>برای مشاوره تماس بگیرید</h2>
-      <p>برای ثبت درخواست یا دریافت اطلاعات بیشتر درباره فایل‌ها، با دفتر املاک در ارتباط باشید.</p>
-      <a class="gold-button" id="contactLink" href="tel:">تماس با مشاور</a>
-      <small class="contact-hint">شماره تماس پس از تکمیل اطلاعات بنگاه در این قسمت قرار می‌گیرد.</small>
-    </section>
-  </main>
-
-  <footer><span>© <span id="year"></span> نام بنگاه</span><span>طراحی‌شده برای خدمات املاک در سنقر</span></footer>
-
-  <dialog id="propertyDialog" class="modal property-modal">
-    <button class="close-modal" data-close="propertyDialog" aria-label="بستن">×</button>
-    <div id="propertyDetails"></div>
-  </dialog>
-
-  <dialog id="adminDialog" class="modal admin-modal">
-    <button class="close-modal" data-close="adminDialog" aria-label="بستن">×</button>
-    <div id="adminContent"></div>
-  </dialog>
-  <script src="app.js"></script>
-</body>
-</html>
+<header class="header"><a class="brand" href="#home"><span class="brand-icon">خ</span><span><b id="brandName">نام بنگاه</b><small>مشاور املاک سنقر</small></span></a>
+<button id="menuToggle" class="menu-toggle" aria-label="منو">☰</button>
+<nav id="nav"><a href="#home">خانه</a><a href="#listings">فایل‌های ملک</a><a href="#about">درباره ما</a><a href="#contact">تماس با ما</a><button id="adminOpen" class="outline-btn">پنل مدیریت</button></nav></header>
+<main>
+<section class="hero" id="home"><div class="hero-inner"><span class="eyebrow">مشاور املاک در سنقر</span><h1>خانه‌ای برای<br><em>فصل تازه زندگی</em></h1><p>برای خرید، فروش یا اجاره ملک در سنقر، جست‌وجوی خود را از اینجا آغاز کنید.</p><a class="gold-btn" href="#listings">مشاهده فایل‌های ملک <span>←</span></a></div><div class="hero-caption">همراه شما از انتخاب تا معامله</div></section>
+<section class="search-box"><div><span class="eyebrow">جست‌وجوی ملک</span><h2>ملک موردنظرتان را پیدا کنید</h2></div><div class="filters">
+<label>نوع معامله<select id="filterDeal"><option value="">همه</option><option value="خرید">خرید</option><option value="اجاره">اجاره</option><option value="رهن کامل">رهن کامل</option></select></label>
+<label>نوع ملک<select id="filterKind"><option value="">همه املاک</option><option>آپارتمان</option><option>خانه</option><option>زمین</option><option>مغازه</option><option>باغ</option><option>اداری</option></select></label>
+<label>حداقل قیمت (تومان)<input id="minPrice" type="number" min="0" placeholder="حداقل"></label>
+<label>حداکثر قیمت (تومان)<input id="maxPrice" type="number" min="0" placeholder="حداکثر"></label>
+<label class="wide">جست‌وجو در عنوان یا محله<input id="searchText" type="search" placeholder="مثلاً مرکز شهر"></label>
+<button id="searchBtn" class="gold-btn filter-btn">اعمال فیلتر</button></div></section>
+<section class="section listings" id="listings"><div class="section-heading"><div><span class="eyebrow">فرصت‌های ملکی</span><h2>فایل‌های موجود</h2></div><span id="resultCount" class="muted"></span></div><div id="propertyGrid" class="grid"><div class="loading">در حال دریافت فایل‌های ملک…</div></div><div id="emptyState" class="empty" hidden>فایلی با این مشخصات پیدا نشد.</div></section>
+<section class="about" id="about"><div class="monogram">خ</div><div><span class="eyebrow">اعتماد، شفافیت، همراهی</span><h2>انتخاب ملک، با آگاهی بیشتر</h2><p>ما تلاش می‌کنیم اطلاعات روشن‌تری از فایل‌های خرید، فروش و اجاره در سنقر در اختیار شما قرار دهیم. برای دریافت جزئیات و هماهنگی بازدید، با مشاور تماس بگیرید.</p></div></section>
+<section class="contact section" id="contact"><span class="eyebrow">در کنار شما هستیم</span><h2>برای مشاوره تماس بگیرید</h2><p id="contactText">برای دریافت اطلاعات بیشتر با دفتر املاک تماس بگیرید.</p><a id="phoneLink" class="gold-btn" href="#">تماس با مشاور</a><p class="muted small" id="addressText"></p></section>
+</main><footer><span>© <span id="year"></span> <span id="footerBrand">نام بنگاه</span></span><span>خدمات خرید، فروش و اجاره ملک در سنقر</span></footer>
+<dialog id="detailDialog" class="dialog"><button class="x" data-close="detailDialog">×</button><div id="detailContent"></div></dialog>
+<dialog id="adminDialog" class="dialog admin-dialog"><button class="x" data-close="adminDialog">×</button><div id="adminContent"></div></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body></html>
