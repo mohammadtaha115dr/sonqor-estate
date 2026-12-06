@@ -52,3 +52,6 @@
 - `app.js`: منطق سایت و پنل
 - `config.js`: تنظیمات عمومی اتصال
 - `supabase/schema.sql`: جداول، سیاست‌های امنیتی و فضای تصاویر
+
+
+<!-- GitHub Pages fresh deployment trigger: 2026-12-06 -->
